@@ -3,6 +3,10 @@ package ejercicioPosteo.demo.model;
 
 import java.time.LocalDateTime;
 
+
+import jakarta.persistence.*;
+import java.time.LocalDateTime;
+
 @Entity
 @Table(name = "posteos")
 public class Posteo {
@@ -11,15 +15,8 @@ public class Posteo {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotBlank(message = "El título es obligatorio")
-    @Size(max = 100, message = "El título no puede tener más de 100 caracteres")
     private String titulo;
-
-    @NotBlank(message = "El autor es obligatorio")
     private String autor;
-
-    @NotBlank(message = "El contenido es obligatorio")
-    @Lob
     private String contenido;
 
     @Column(name = "fecha_creacion", nullable = false)
@@ -52,3 +49,4 @@ public class Posteo {
     public LocalDateTime getFechaCreacion() { return fechaCreacion; }
     public void setFechaCreacion(LocalDateTime fechaCreacion) { this.fechaCreacion = fechaCreacion; }
 }
+
